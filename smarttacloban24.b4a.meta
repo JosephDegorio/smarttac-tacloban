@@ -19,6 +19,6 @@ ModuleClosedNodes3=
 ModuleClosedNodes4=
 ModuleClosedNodes5=
 ModuleClosedNodes6=1
-NavigationStack=B4XMainPage,lbl3_Click,131,4,createAccountPage,Class_Globals,1,0,createAccountPage,spnNationality_ItemClick,121,0,Visual Designer,FieldItem.bal,-100,6,createAccountPage,B4XPage_Appear,41,0,createAccountPage,imgPasswordToggle_Click,196,6,createAccountPage,btnCreateAccount_Click,209,0,createAccountPage,CreateListItem,145,6,createAccountPage,B4XPage_Created,30,6
+NavigationStack=createAccountPage,B4XPage_Created,30,6,B4XMainPage,lbl3_Click,131,4,createAccountPage,Class_Globals,1,0,createAccountPage,spnNationality_ItemClick,121,0,Visual Designer,FieldItem.bal,-100,6,createAccountPage,B4XPage_Appear,41,0,createAccountPage,imgPasswordToggle_Click,196,6,createAccountPage,CreateListItem,163,6,createAccountPage,btnCreateAccount_Click,257,0
 SelectedBuild=0
 VisibleModules=1,3,5,4,2

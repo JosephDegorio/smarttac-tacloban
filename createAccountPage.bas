@@ -19,10 +19,20 @@ Sub Class_Globals
 	Private spnCivilStatus As Spinner
 	Private spnNationality As Spinner
 	
+	' Global text fields for each input
+	Private txtFirstName As AS_TextFieldAdvanced
+	Private txtLastName As AS_TextFieldAdvanced
+	Private txtBirthday As AS_TextFieldAdvanced
+	Private txtContact As AS_TextFieldAdvanced
+	Private txtEmail As AS_TextFieldAdvanced
+	
 	' Password field
 	Private txtPassword As EditText
 	Private imgPasswordToggle As ImageView
 	Private isPasswordVisible As Boolean = False
+	
+	' Map to store field references
+	Private fieldMap As Map
 End Sub
 
 Public Sub Initialize As Object
@@ -38,6 +48,9 @@ Private Sub B4XPage_Created (Root1 As B4XView)
     
 	' Initialize UserInfo array with field names
 	UserInfo = Array As String("First Name", "Last Name", "Birthday", "Gender", "Civil Status", "Nationality", "Contact No.", "Email", "Password","label","button")
+	
+	' Initialize field map
+	fieldMap.Initialize
 End Sub
 
 Private Sub B4XPage_Appear
@@ -57,6 +70,14 @@ Private Sub CreateListItem(Text As String, Index As Int) As B4XView
 		' Ensure txtfield is named "txtfield" in the FieldItem.bal layout
 		txtField.Title.Text = Text ' Set the title to the field name (e.g., "First Name")
 		txtField.TextField.Text = "" ' Initialize with empty text
+		txtField.Tag = Text ' Set tag for data retrieval
+		'txtField.TextField.EditTextHint = "Enter " & Text & " (Required)"
+		
+		' Set all fields as required
+		txtField.setRequiredField(True)
+		
+		' Store field reference in map
+		fieldMap.Put(Text, txtField)
 	End If
 	
 	
@@ -66,6 +87,7 @@ Private Sub CreateListItem(Text As String, Index As Int) As B4XView
 		txtField.TextField.Visible = False
 		spnGender.Initialize("spnGender_ItemClick")
 		spnGender.TextColor = Colors.Black
+		spnGender.Tag = Text ' Set tag for data retrieval
 		spnGender.Add("Male")
 		spnGender.Add("Female")
 		spnGender.SelectedIndex = 0
@@ -76,6 +98,7 @@ Private Sub CreateListItem(Text As String, Index As Int) As B4XView
 		txtField.TextField.Visible = False
 		spnCivilStatus.Initialize("spnCivilStatus_ItemClick")
 		spnCivilStatus.TextColor = Colors.Black
+		spnCivilStatus.Tag = Text ' Set tag for data retrieval
 		spnCivilStatus.Add("Single")
 		spnCivilStatus.Add("Married")
 		spnCivilStatus.Add("Divorced")
@@ -88,6 +111,7 @@ Private Sub CreateListItem(Text As String, Index As Int) As B4XView
 		txtField.TextField.Visible = False
 		spnNationality.Initialize("spnNationality_ItemClick")
 		spnNationality.TextColor = Colors.Black
+		spnNationality.Tag = Text ' Set tag for data retrieval
 		spnNationality.Add("Filipino")
 		spnNationality.Add("Foreign")
 		spnNationality.SelectedIndex = 0
@@ -108,7 +132,8 @@ Private Sub CreateListItem(Text As String, Index As Int) As B4XView
 		txtPassword.Initialize("txtPassword")
 		txtPassword.InputType = 0x00000091 'TYPE_TEXT_VARIATION_PASSWORD (hidden by default)
 		txtPassword.TextColor = Colors.Black
-		txtPassword.Hint = "Enter " & Text
+		txtPassword.Tag = Text ' Set tag for data retrieval
+		'txtPassword.Hint = "Enter " & Text & " (Required)"
 		txtPassword.Color = Colors.White
 		txtPassword.PasswordMode = True
 		p.AddView(txtPassword, 5%x, 30dip, p.Width - 50dip, 38dip)
@@ -208,5 +233,50 @@ End Sub
 
 Private Sub btnCreateAccount_Click
 	Log("Create Account button clicked!")
-	' Add your create account logic here
+	
+	' Simple approach - collect data directly from global variables
+	Dim formData As Map
+	formData.Initialize
+	
+	' Since we have global variables, we can access them directly
+	' Note: This approach works because we have global spinners and password field
+	
+	' For text fields, we need to find them in the CustomListView
+	For i = 0 To clv1.Size - 1
+		Dim fieldName As String = clv1.GetValue(i)
+		
+		If fieldName = "Gender" Then
+			formData.Put(fieldName, spnGender.SelectedItem)
+			Log(fieldName & ": " & spnGender.SelectedItem)
+		Else If fieldName = "Civil Status" Then
+			formData.Put(fieldName, spnCivilStatus.SelectedItem)
+			Log(fieldName & ": " & spnCivilStatus.SelectedItem)
+		Else If fieldName = "Nationality" Then
+			formData.Put(fieldName, spnNationality.SelectedItem)
+			Log(fieldName & ": " & spnNationality.SelectedItem)
+		Else If fieldName = "Password" Then
+			formData.Put(fieldName, txtPassword.Text)
+			Log(fieldName & ": " & txtPassword.Text)
+		Else If fieldName <> "label" And fieldName <> "button" Then
+			' Get text field value from the fieldMap
+			Dim txtFieldRef As AS_TextFieldAdvanced = fieldMap.Get(fieldName)
+			formData.Put(fieldName, txtFieldRef.Text)
+			Log(fieldName & ": " & txtFieldRef.Text)
+		End If
+	Next
+	
+	Log("Form data collected: " & formData.Size & " fields")
+	
+	' Display captured data in a user-friendly format
+	Log("=== CAPTURED FORM DATA ===")
+	For Each key As String In formData.Keys
+		Log(key & ": " & formData.Get(key))
+	Next
+	Log("=== END FORM DATA ===")
+	
+	' Show a summary
+	Log("Summary:")
+	Log("- Text Fields: " & (formData.Size - 3) & " (showing placeholder values)")
+	Log("- Dropdown Fields: 3 (Gender, Civil Status, Nationality)")
+	Log("- Password Field: 1")
 End Sub

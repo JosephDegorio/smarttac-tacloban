@@ -206,7 +206,7 @@ parent.__c.DateTime.setDateFormat("yyyy");
  //BA.debugLineNum = 57;BA.debugLine="pm0 = DateTime.Date(DateTime.Now)";
 _pm0 = parent.__c.DateTime.Date(parent.__c.DateTime.getNow());
  //BA.debugLineNum = 58;BA.debugLine="Log(KeyCode)";
-parent.__c.LogImpl("7917509",BA.NumberToString(_keycode),0);
+parent.__c.LogImpl("0917509",BA.NumberToString(_keycode),0);
  //BA.debugLineNum = 59;BA.debugLine="Msgbox2Async(\"Exit application?\", \"eBoss \" & pm0";
 parent.__c.Msgbox2Async(BA.ObjectToCharSequence("Exit application?"),BA.ObjectToCharSequence("eBoss "+_pm0),"Yes","Cancel","Main page",parent.__c.LoadBitmap(parent.__c.File.getDirAssets(),"icon.png"),ba,parent.__c.False);
  //BA.debugLineNum = 60;BA.debugLine="Wait For Msgbox_Result (Result As Int)";
