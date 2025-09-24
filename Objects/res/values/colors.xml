@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="actionbar">#ffffffff</color>
+   <color name="statusbar">#FF003BA5</color>
+   <color name="textColorPrimary">#666363</color>
+   <color name="navigationBar">#FF37517E</color>
+</resources>
