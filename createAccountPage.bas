@@ -33,6 +33,7 @@ Sub Class_Globals
 	
 	' Map to store field references
 	Private fieldMap As Map
+	private capsIt as CapitalLetter
 End Sub
 
 Public Sub Initialize As Object
@@ -51,6 +52,7 @@ Private Sub B4XPage_Created (Root1 As B4XView)
 	
 	' Initialize field map
 	fieldMap.Initialize
+	capsIt.Initialize
 End Sub
 
 Private Sub B4XPage_Appear
@@ -128,15 +130,18 @@ Private Sub CreateListItem(Text As String, Index As Int) As B4XView
 		'lblPasswordTitle.TextSize = 14
 		'p.AddView(lblPasswordTitle, 5%x, 0, p.Width, 30dip)
 		
-		' Create password EditText with same styling as AS_TextFieldAdvanced
-		txtPassword.Initialize("txtPassword")
-		txtPassword.InputType = 0x00000091 'TYPE_TEXT_VARIATION_PASSWORD (hidden by default)
-		txtPassword.TextColor = Colors.Black
-		txtPassword.Tag = Text ' Set tag for data retrieval
-		'txtPassword.Hint = "Enter " & Text & " (Required)"
-		txtPassword.Color = Colors.White
-		txtPassword.PasswordMode = True
-		p.AddView(txtPassword, 5%x, 30dip, p.Width - 50dip, 38dip)
+				' Create password EditText with same styling as AS_TextFieldAdvanced
+				txtPassword.Initialize("txtPassword")
+				txtPassword.InputType = 0x00000091 'TYPE_TEXT_VARIATION_PASSWORD (hidden by default)
+				txtPassword.TextColor = Colors.Black
+				txtPassword.Tag = Text ' Set tag for data retrieval
+				'txtPassword.Hint = "Enter " & Text & " (Required)"
+				txtPassword.Color = Colors.White
+				txtPassword.PasswordMode = True
+				p.AddView(txtPassword, 5%x, 30dip, p.Width - 50dip, 38dip)
+				
+				' Add TextChanged event to clear highlights when user types
+				txtPassword.AddTextChangedListener("txtPassword_TextChanged")
 		
 		' Create password toggle button (eye icon)
 		imgPasswordToggle.Initialize("imgPasswordToggle")
@@ -231,17 +236,26 @@ Private Sub imgPasswordToggle_Click
 	txtPassword.RequestFocus
 End Sub
 
+' Password field text changed event - clear highlights when user types
+Private Sub txtPassword_TextChanged (Old As String, New As String)
+	Log("Password characters: " & New.Length & " - Text: '" & New & "'")
+	
+	' Clear highlight when user starts typing
+	If New.Trim <> "" Then
+		txtPassword.Color = Colors.White
+	End If
+End Sub
+
 Private Sub btnCreateAccount_Click
 	Log("Create Account button clicked!")
 	
-	' Simple approach - collect data directly from global variables
+	' Collect all form data first
 	Dim formData As Map
 	formData.Initialize
+	Dim emptyFields As List
+	emptyFields.Initialize
 	
-	' Since we have global variables, we can access them directly
-	' Note: This approach works because we have global spinners and password field
-	
-	' For text fields, we need to find them in the CustomListView
+	' Collect data from all fields
 	For i = 0 To clv1.Size - 1
 		Dim fieldName As String = clv1.GetValue(i)
 		
@@ -265,6 +279,33 @@ Private Sub btnCreateAccount_Click
 		End If
 	Next
 	
+	' Validate all fields are filled
+	For Each key As String In formData.Keys
+		Dim value As String = formData.Get(key)
+		If value.Trim = "" Then
+			emptyFields.Add(key)
+		End If
+	Next
+	
+	' Check if any fields are empty
+	If emptyFields.Size > 0 Then
+		Log("❌ VALIDATION FAILED - Please fill all required fields:")
+		For i = 0 To emptyFields.Size - 1
+			Log("   • " & emptyFields.Get(i) & " is required")
+		Next
+		Log("Please complete all fields before creating account.")
+		
+		' Highlight empty fields with red border
+		HighlightEmptyFields(emptyFields)
+		Return ' Exit without showing summary
+	End If
+	
+	' All fields are filled - show success message and summary
+	Log("✅ VALIDATION PASSED - All fields completed!")
+	
+	' Clear any previous highlights
+	ClearFieldHighlights
+	
 	Log("Form data collected: " & formData.Size & " fields")
 	
 	' Display captured data in a user-friendly format
@@ -276,7 +317,39 @@ Private Sub btnCreateAccount_Click
 	
 	' Show a summary
 	Log("Summary:")
-	Log("- Text Fields: " & (formData.Size - 3) & " (showing placeholder values)")
-	Log("- Dropdown Fields: 3 (Gender, Civil Status, Nationality)")
-	Log("- Password Field: 1")
+	Log("- Text Fields: " & (formData.Size - 3) & " completed")
+	Log("- Dropdown Fields: 3 completed (Gender, Civil Status, Nationality)")
+	Log("- Password Field: 1 completed")
+	Log("🎉 Account creation data is ready!")
+End Sub
+
+' Function to highlight empty fields with red border
+Private Sub HighlightEmptyFields(emptyFields As List)
+	For i = 0 To emptyFields.Size - 1
+		Dim fieldName As String = emptyFields.Get(i)
+		
+		If fieldName = "Password" Then
+			' Highlight password field
+			txtPassword.Color = Colors.RGB(255, 200, 200) ' Light red background
+		Else If fieldName = "Gender" Or fieldName = "Civil Status" Or fieldName = "Nationality" Then
+			' Highlight spinner fields - we can't easily change spinner color, so we'll log it
+			Log("⚠️ " & fieldName & " field needs to be selected")
+		Else
+			' Highlight text fields
+			Dim txtFieldRef As AS_TextFieldAdvanced = fieldMap.Get(fieldName)
+			txtFieldRef.setBackgroundColor(Colors.RGB(255, 200, 200)) ' Light red background
+		End If
+	Next
+End Sub
+
+' Function to clear all field highlights
+Private Sub ClearFieldHighlights
+	' Reset password field color
+	txtPassword.Color = Colors.White
+	
+	' Reset all text field colors
+	For Each key As String In fieldMap.Keys
+		Dim txtFieldRef As AS_TextFieldAdvanced = fieldMap.Get(key)
+		txtFieldRef.setBackgroundColor(Colors.White)
+	Next
 End Sub
