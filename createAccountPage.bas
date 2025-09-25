@@ -33,7 +33,10 @@ Sub Class_Globals
 	
 	' Map to store field references
 	Private fieldMap As Map
-	private capsIt as CapitalLetter
+	Private capsIt As CapitalLetter
+	Private lblheader1 As Label
+	
+	Private IME As IME
 End Sub
 
 Public Sub Initialize As Object
@@ -53,6 +56,11 @@ Private Sub B4XPage_Created (Root1 As B4XView)
 	' Initialize field map
 	fieldMap.Initialize
 	capsIt.Initialize
+	
+	' Initialize IME for keyboard handling
+	' Initialize IME for keyboard handling - CORRECTED
+	
+	IME.Initialize("")
 End Sub
 
 Private Sub B4XPage_Appear
@@ -61,7 +69,19 @@ Private Sub B4XPage_Appear
 	For i = 0 To UserInfo.Length - 1
 		clv1.Add(CreateListItem(UserInfo(i), i), UserInfo(i))
 	Next
+	Dim jo As JavaObject
+	jo.InitializeContext
+	jo.RunMethodJO("getWindow", Null).RunMethod("setNavigationBarColor", Array(Colors.RGB(55,81,126)))
+	
+	' Add one extra blank item for keyboard space
+	Dim extraPanel As B4XView = xui.CreatePanel("")
+	extraPanel.SetLayoutAnimated(0, 0, 0, clv1.AsView.Width, 250dip)
+	extraPanel.Color = Colors.Transparent
+	clv1.Add(extraPanel, "keyboard_space")
 End Sub
+
+' Add padding to scroll view
+
 
 Private Sub CreateListItem(Text As String, Index As Int) As B4XView
 	Dim p As B4XView = xui.CreatePanel("")
@@ -138,10 +158,10 @@ Private Sub CreateListItem(Text As String, Index As Int) As B4XView
 				'txtPassword.Hint = "Enter " & Text & " (Required)"
 				txtPassword.Color = Colors.White
 				txtPassword.PasswordMode = True
-				p.AddView(txtPassword, 5%x, 30dip, p.Width - 50dip, 38dip)
+				p.AddView(txtPassword, 5%x, 30dip, p.Width - 40dip, 38dip)
 				
 				' Add TextChanged event to clear highlights when user types
-				txtPassword.AddTextChangedListener("txtPassword_TextChanged")
+				
 		
 		' Create password toggle button (eye icon)
 		imgPasswordToggle.Initialize("imgPasswordToggle")
@@ -257,7 +277,7 @@ Private Sub btnCreateAccount_Click
 	
 	' Collect data from all fields
 	For i = 0 To clv1.Size - 1
-		Dim fieldName As String = clv1.GetValue(i)
+		Dim fieldName As String = capsIt.NameToProperCase(clv1.GetValue(i))
 		
 		If fieldName = "Gender" Then
 			formData.Put(fieldName, spnGender.SelectedItem)
@@ -352,4 +372,24 @@ Private Sub ClearFieldHighlights
 		Dim txtFieldRef As AS_TextFieldAdvanced = fieldMap.Get(key)
 		txtFieldRef.setBackgroundColor(Colors.White)
 	Next
+End Sub
+
+' Add this event handler
+Private Sub IME_HeightChanged(NewHeight As Int, OldHeight As Int)
+	Log("Keyboard height changed: " & NewHeight & " (was: " & OldHeight & ")")
+	
+	' Adjust CustomListView height when keyboard appears/disappears
+	If NewHeight > 0 Then
+		' Keyboard is visible - reduce CustomListView height
+		Dim availableHeight As Int = Root.Height - NewHeight
+		clv1.AsView.Height = availableHeight - 50dip ' Leave some margin
+		Log("Keyboard visible - CustomListView height: " & clv1.AsView.Height)
+	Else
+		' Keyboard is hidden - restore full height
+		clv1.AsView.Height = Root.Height - 100dip ' Adjust as needed
+		Log("Keyboard hidden - CustomListView height: " & clv1.AsView.Height)
+	End If
+	
+	' Refresh the layout
+	'clv1.AsView.i
 End Sub
