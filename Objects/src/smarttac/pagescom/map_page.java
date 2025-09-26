@@ -213,7 +213,7 @@ _latlon = new anywheresoftware.b4a.objects.MapFragmentWrapper.LatLngWrapper();
  //BA.debugLineNum = 33;BA.debugLine="latlon.Initialize(11.241281,125.0065651)";
 _latlon.Initialize(11.241281,125.0065651);
  //BA.debugLineNum = 34;BA.debugLine="Log(\"GMAP initailized\")";
-parent.__c.LogImpl("01769489","GMAP initailized",0);
+parent.__c.LogImpl("21966097","GMAP initailized",0);
  //BA.debugLineNum = 35;BA.debugLine="Dim cp As CameraPosition";
 _cp = new anywheresoftware.b4a.objects.MapFragmentWrapper.CameraPositionWrapper();
  //BA.debugLineNum = 36;BA.debugLine="cp.Initialize(11.241281,125.0065651, 14)";
@@ -236,7 +236,7 @@ case 8:
 //C
 this.state = 9;
  //BA.debugLineNum = 42;BA.debugLine="Log(\"No permission!\")";
-parent.__c.LogImpl("01769497","No permission!",0);
+parent.__c.LogImpl("21966105","No permission!",0);
  if (true) break;
 
 case 9:
@@ -384,7 +384,7 @@ case 3:
 //C
 this.state = 6;
  //BA.debugLineNum = 88;BA.debugLine="Log(coordLatList.Get(i) &\",\" & coordLonList.Get(";
-parent.__c.LogImpl("02031618",BA.ObjectToString(parent._coordlatlist.Get(_i))+","+BA.ObjectToString(parent._coordlonlist.Get(_i)),0);
+parent.__c.LogImpl("22228226",BA.ObjectToString(parent._coordlatlist.Get(_i))+","+BA.ObjectToString(parent._coordlonlist.Get(_i)),0);
  //BA.debugLineNum = 90;BA.debugLine="gmap.AddMarker3(coordLatList.Get(i), coordLonLis";
 parent._gmap.AddMarker3((double)(BA.ObjectToNumber(parent._coordlatlist.Get(_i))),(double)(BA.ObjectToNumber(parent._coordlonlist.Get(_i))),"Center "+BA.NumberToString(_i),(android.graphics.Bitmap)(parent._setbitmapdensity(parent.__c.LoadBitmap(parent.__c.File.getDirAssets(),"mpin.png")).getObject()));
  //BA.debugLineNum = 91;BA.debugLine="Sleep(10)";

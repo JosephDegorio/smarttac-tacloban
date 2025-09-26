@@ -471,7 +471,7 @@ _textmasked.Insert((int) (0),BA.ObjectToString(_c));
  } 
        catch (Exception e50) {
 			ba.setLastException(e50); //BA.debugLineNum = 2078;BA.debugLine="Log(LastException)";
-__c.LogImpl("941025594",BA.ObjectToString(__c.LastException(ba)),0);
+__c.LogImpl("912648506",BA.ObjectToString(__c.LastException(ba)),0);
  };
  //BA.debugLineNum = 2081;BA.debugLine="Return textMasked.ToString";
 if (true) return _textmasked.ToString();
@@ -2551,7 +2551,7 @@ if ((_m_mode).equals("ComboBox")) {
 _opencomboboxintern(_xcb_combobox);
  }else {
  //BA.debugLineNum = 1001;BA.debugLine="LogColor(\"Textfield mode is not ComboBox!\",xui.C";
-__c.LogImpl("934603012","Textfield mode is not ComboBox!",_xui.Color_Red);
+__c.LogImpl("96225924","Textfield mode is not ComboBox!",_xui.Color_Red);
  };
  //BA.debugLineNum = 1003;BA.debugLine="End Sub";
 return "";

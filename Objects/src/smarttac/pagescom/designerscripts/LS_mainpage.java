@@ -17,7 +17,6 @@ views.get("webview1").vw.setHeight((int)((100d / 100 * height)));
 views.get("cvfloatingbtn1").vw.setTop((int)((90d / 100 * height)));
 views.get("cvfloatingbtn1").vw.setLeft((int)((3d / 100 * width)));
 views.get("cvfloatingbtn1").vw.setWidth((int)((15d / 100 * width)));
-//BA.debugLineNum = 11;BA.debugLine="cvFloatingBtn1.Height = 18%x"[MainPage/General script]
 views.get("cvfloatingbtn1").vw.setHeight((int)((18d / 100 * width)));
 
 }

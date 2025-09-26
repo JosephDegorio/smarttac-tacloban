@@ -47,6 +47,11 @@ Sub Class_Globals
 	Private btncard1 As Button
 	Private lbl1card As Label
 	Private lbl2card As Label
+	
+	Private imagnpc As ImageView
+	Private lblnpcheader As Label
+	Private lblnpcheader2 As Label
+	Dim cs As CSBuilder
 End Sub
 
 'You can add more parameters here.
@@ -95,6 +100,15 @@ Private Sub B4XPage_Created (Root1 As B4XView)
 		btncard1.Tag = i
 		btncard1.Text = "Open"
 	Next
+	
+	
+	cs.Initialize.Size(12)
+	cs.Append("Registered with National Privacy").Append(CRLF)
+	cs.Append("Commision (NPC); Certificate of").Append(CRLF)
+	cs.Append("Registration and Seal. ").Append(CRLF).pop
+	cs.Color(0xFF000000).Append("Certificaten No. PIC-006-812-2025")
+	cs.Pop
+	lblnpcheader2.Text = cs
 End Sub
 
 Private Sub btncard1_Click
@@ -123,6 +137,9 @@ Private Sub btncard1_Click
 End Sub
 
 Private Sub B4XPage_Appear
+	'-- dirty white color for the navigation bar
+	AS_TabMenuAdvanced1.Index = 0
+	AS_TabMenuAdvanced1.Refresh
 	Dim jo As JavaObject
 	jo.InitializeContext
 	jo.RunMethodJO("getWindow", Null).RunMethod("setNavigationBarColor", Array(Colors.RGB(229,227,227)))
@@ -131,6 +148,18 @@ End Sub
 
 Private Sub AS_TabMenuAdvanced1_TabClick (Index As Int)
 	Log("TabClick: " & Index)
+	If Index = 0 Then ' home
+		B4XPages.ShowPage("MainPageeboss")
+	Else If Index = 1 Then ' news 
+		B4XPages.ShowPage("NewsUpdatePage")
+	Else If Index = 2 Then ' email
+		B4XPages.ShowPage("ReportPage")
+	Else iF Index = 3 Then ' history 
+		B4XPages.ShowPage("TheHistoryPage")
+	Else iF Index = 4 Then ' account
+		B4XPages.ShowPage("AccountPage")
+	End If
+	
 End Sub
 
 

@@ -17,31 +17,18 @@ views.get("ivbuilding").vw.setHeight((int)((views.get("ivbuilding").vw.getWidth(
 views.get("lbleboss").vw.setTop((int)((views.get("ivbuilding").vw.getTop() + views.get("ivbuilding").vw.getHeight())+(2d * scale)));
 views.get("lbleboss").vw.setLeft((int)((15d / 100 * width)));
 views.get("lbleboss").vw.setWidth((int)((100d / 100 * width)-(30d / 100 * width)));
-//BA.debugLineNum = 11;BA.debugLine="lbleboss.Height = 4%y"[MainPage2/General script]
 views.get("lbleboss").vw.setHeight((int)((4d / 100 * height)));
-//BA.debugLineNum = 13;BA.debugLine="lblheader1.Top = lbleboss.Bottom"[MainPage2/General script]
 views.get("lblheader1").vw.setTop((int)((views.get("lbleboss").vw.getTop() + views.get("lbleboss").vw.getHeight())));
-//BA.debugLineNum = 14;BA.debugLine="lblheader1.Left = 15%x"[MainPage2/General script]
 views.get("lblheader1").vw.setLeft((int)((15d / 100 * width)));
-//BA.debugLineNum = 15;BA.debugLine="lblheader1.Width = 100%x - 30%x"[MainPage2/General script]
 views.get("lblheader1").vw.setWidth((int)((100d / 100 * width)-(30d / 100 * width)));
-//BA.debugLineNum = 16;BA.debugLine="lblheader1.Height = 3%y"[MainPage2/General script]
 views.get("lblheader1").vw.setHeight((int)((3d / 100 * height)));
-//BA.debugLineNum = 18;BA.debugLine="AS_TextFieldAdvanced_4.Top = lblheader1.Bottom+4%y"[MainPage2/General script]
 views.get("as_textfieldadvanced_4").vw.setTop((int)((views.get("lblheader1").vw.getTop() + views.get("lblheader1").vw.getHeight())+(4d / 100 * height)));
-//BA.debugLineNum = 19;BA.debugLine="AS_TextFieldAdvanced_4.Left = 5%x"[MainPage2/General script]
 views.get("as_textfieldadvanced_4").vw.setLeft((int)((5d / 100 * width)));
-//BA.debugLineNum = 20;BA.debugLine="AS_TextFieldAdvanced_4.Width = 100%x - 10%x"[MainPage2/General script]
 views.get("as_textfieldadvanced_4").vw.setWidth((int)((100d / 100 * width)-(10d / 100 * width)));
-//BA.debugLineNum = 21;BA.debugLine="AS_TextFieldAdvanced_4.Height = 6%y"[MainPage2/General script]
 views.get("as_textfieldadvanced_4").vw.setHeight((int)((6d / 100 * height)));
-//BA.debugLineNum = 23;BA.debugLine="AS_TextFieldAdvanced_5.Top = AS_TextFieldAdvanced_4.Bottom+1%y"[MainPage2/General script]
 views.get("as_textfieldadvanced_5").vw.setTop((int)((views.get("as_textfieldadvanced_4").vw.getTop() + views.get("as_textfieldadvanced_4").vw.getHeight())+(1d / 100 * height)));
-//BA.debugLineNum = 24;BA.debugLine="AS_TextFieldAdvanced_5.Left = 5%x"[MainPage2/General script]
 views.get("as_textfieldadvanced_5").vw.setLeft((int)((5d / 100 * width)));
-//BA.debugLineNum = 25;BA.debugLine="AS_TextFieldAdvanced_5.Width = 100%x - 10%x"[MainPage2/General script]
 views.get("as_textfieldadvanced_5").vw.setWidth((int)((100d / 100 * width)-(10d / 100 * width)));
-//BA.debugLineNum = 26;BA.debugLine="AS_TextFieldAdvanced_5.Height = 6%y"[MainPage2/General script]
 views.get("as_textfieldadvanced_5").vw.setHeight((int)((6d / 100 * height)));
 //BA.debugLineNum = 28;BA.debugLine="btnlogin.Top = AS_TextFieldAdvanced_5.Bottom+2%y"[MainPage2/General script]
 views.get("btnlogin").vw.setTop((int)((views.get("as_textfieldadvanced_5").vw.getTop() + views.get("as_textfieldadvanced_5").vw.getHeight())+(2d / 100 * height)));

@@ -263,7 +263,7 @@ _imageviewheight = (float) (_mbitmap.getHeight());
  break; }
 default: {
  //BA.debugLineNum = 104;BA.debugLine="Log(\"Invalid resize mode: \"  & mResizeMode)";
-__c.LogImpl("921102619","Invalid resize mode: "+_mresizemode,0);
+__c.LogImpl("932047131","Invalid resize mode: "+_mresizemode,0);
  break; }
 }
 ;

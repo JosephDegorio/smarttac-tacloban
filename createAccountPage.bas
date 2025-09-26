@@ -37,6 +37,7 @@ Sub Class_Globals
 	Private lblheader1 As Label
 	
 	Private IME As IME
+	
 End Sub
 
 Public Sub Initialize As Object
@@ -61,6 +62,9 @@ Private Sub B4XPage_Created (Root1 As B4XView)
 	' Initialize IME for keyboard handling - CORRECTED
 	
 	IME.Initialize("")
+	
+	'--------------------------------------------------
+	
 End Sub
 
 Private Sub B4XPage_Appear
